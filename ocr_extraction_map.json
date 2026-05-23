@@ -1,0 +1,575 @@
+{
+  "ocr_extraction_map": {
+    "vehicle_purchase_invoice": {
+      "label": "Vehicle Purchase Invoice",
+      "target_tables": ["vehicles", "vehicle_purchases", "suppliers"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_serial": "string",
+          "invoice_date": "date",
+          "invoice_type": "string — e-invoice / printed"
+        },
+        "seller_details": {
+          "seller_name_title": "string",
+          "seller_national_tax_id": "string",
+          "seller_tax_office": "string",
+          "seller_address": "string",
+          "seller_phone": "string",
+          "seller_type": "enum — individual / dealership / fleet / auction / foreclosure"
+        },
+        "buyer_details": {
+          "buyer_name_title": "string",
+          "buyer_tax_id": "string",
+          "buyer_tax_office": "string",
+          "buyer_address": "string"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "vin": "string — 17 character VIN",
+          "engine_no": "string",
+          "make": "string",
+          "model": "string",
+          "model_year": "int",
+          "color": "string",
+          "mileage": "int",
+          "fuel_type": "enum — petrol / diesel / lpg / petrol_lpg / hybrid / electric",
+          "transmission_type": "enum — manual / automatic / semi_automatic",
+          "body_type": "enum — sedan / hatchback / suv / pickup / minivan / coupe / cabrio / panel_van",
+          "engine_displacement_cc": "int",
+          "horsepower": "int",
+          "registration_date": "date",
+          "traffic_release_date": "date"
+        },
+        "amount_details": {
+          "subtotal": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "sct_amount": "decimal — if any",
+          "total_amount": "decimal",
+          "currency": "string — TRY / USD / EUR"
+        },
+        "payment_details": {
+          "payment_method": "enum — cash / bank_transfer / credit / trade_in / trade_in_and_cash",
+          "due_date": "date",
+          "bank_name": "string",
+          "iban": "string"
+        }
+      }
+    },
+
+    "vehicle_sales_invoice": {
+      "label": "Vehicle Sales Invoice",
+      "target_tables": ["vehicle_sales", "customers", "accounts_receivable"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_serial": "string",
+          "invoice_date": "date"
+        },
+        "buyer_details": {
+          "buyer_name_title": "string",
+          "buyer_national_tax_id": "string",
+          "buyer_phone": "string",
+          "buyer_address": "string",
+          "buyer_type": "enum — individual / corporate"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "vin": "string",
+          "make": "string",
+          "model": "string",
+          "model_year": "int",
+          "mileage": "int",
+          "color": "string"
+        },
+        "amount_details": {
+          "subtotal": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal"
+        },
+        "payment_details": {
+          "payment_method": "enum — cash / bank_transfer / credit / trade_in / trade_in_and_cash / installments",
+          "cash_amount": "decimal",
+          "credit_bank": "string",
+          "credit_amount": "decimal",
+          "trade_in_plate": "string",
+          "trade_in_value": "decimal",
+          "installment_count": "int"
+        },
+        "warranty_details": {
+          "warranty_provided": "boolean",
+          "warranty_duration_months": "int",
+          "warranty_scope": "string"
+        },
+        "sales_consultant": "string"
+      }
+    },
+
+    "paint_bodywork_invoice": {
+      "label": "Paint / Bodywork Invoice",
+      "target_tables": ["vehicle_expenses"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_date": "date"
+        },
+        "business_details": {
+          "business_name": "string",
+          "tax_id": "string",
+          "phone": "string"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "make_model": "string"
+        },
+        "service_items": [
+          {
+            "service_name": "string — front bumper painting, fender repair, etc.",
+            "service_type": "enum — paint / bodywork / both",
+            "part_name": "string",
+            "labor_cost": "decimal",
+            "material_cost": "decimal",
+            "item_total": "decimal"
+          }
+        ],
+        "amount_details": {
+          "subtotal": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal"
+        },
+        "payment_method": "enum — cash / bank_transfer / credit_card"
+      }
+    },
+
+    "spare_parts_invoice": {
+      "label": "Spare Parts Invoice",
+      "target_tables": ["vehicle_expenses"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_date": "date"
+        },
+        "supplier_details": {
+          "supplier_name": "string",
+          "tax_id": "string",
+          "phone": "string"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "make_model": "string"
+        },
+        "part_items": [
+          {
+            "part_name": "string",
+            "oem_no": "string — original part number",
+            "part_type": "enum — original / equivalent / used",
+            "quantity": "int",
+            "unit_price": "decimal",
+            "item_total": "decimal"
+          }
+        ],
+        "amount_details": {
+          "subtotal": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal"
+        },
+        "payment_method": "enum — cash / bank_transfer / credit_card"
+      }
+    },
+
+    "mechanical_maintenance_invoice": {
+      "label": "Mechanical / Maintenance Invoice",
+      "target_tables": ["vehicle_expenses"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_date": "date"
+        },
+        "service_details": {
+          "service_name": "string",
+          "tax_id": "string"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "make_model": "string",
+          "mileage": "int"
+        },
+        "service_items": [
+          {
+            "service_name": "string — oil change, brake pads, timing belt, etc.",
+            "service_category": "enum — mechanical / electrical / brakes / suspension / maintenance / tires / battery / windshield_lights",
+            "labor_cost": "decimal",
+            "material_cost": "decimal",
+            "item_total": "decimal"
+          }
+        ],
+        "amount_details": {
+          "subtotal": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal"
+        }
+      }
+    },
+
+    "appraisal_report": {
+      "label": "Appraisal Report",
+      "target_tables": ["vehicles"],
+      "fields": {
+        "report_details": {
+          "report_no": "string",
+          "report_date": "date",
+          "appraisal_company": "string"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "vin": "string",
+          "make": "string",
+          "model": "string",
+          "model_year": "int",
+          "mileage": "int",
+          "fuel_type": "string",
+          "transmission_type": "string",
+          "color": "string"
+        },
+        "body_panel_status": {
+          "roof": "enum — original / painted / replaced / damaged",
+          "hood": "enum",
+          "trunk": "enum",
+          "front_bumper": "enum",
+          "rear_bumper": "enum",
+          "left_front_fender": "enum",
+          "right_front_fender": "enum",
+          "left_front_door": "enum",
+          "right_front_door": "enum",
+          "left_rear_door": "enum",
+          "right_rear_door": "enum",
+          "left_rear_fender": "enum",
+          "right_rear_fender": "enum",
+          "left_sill": "enum",
+          "right_sill": "enum"
+        },
+        "mechanical_inspection": {
+          "engine_condition": "enum — good / fair / poor",
+          "transmission_condition": "enum",
+          "brake_condition": "enum",
+          "suspension_condition": "enum",
+          "exhaust_emission": "enum"
+        },
+        "tire_status": {
+          "left_front_depth_mm": "decimal",
+          "right_front_depth_mm": "decimal",
+          "left_rear_depth_mm": "decimal",
+          "right_rear_depth_mm": "decimal",
+          "tire_brand": "string",
+          "tire_size": "string"
+        },
+        "electrical_electronics": {
+          "air_conditioning": "enum — working / not_working",
+          "obd_connected": "boolean",
+          "abs": "boolean",
+          "airbag": "boolean",
+          "has_error_codes": "boolean",
+          "error_codes": "string"
+        },
+        "general_evaluation": {
+          "score": "decimal — range 0-100",
+          "has_damage_record": "boolean",
+          "tramer_record_amount": "decimal",
+          "paint_thickness_measurement": "string",
+          "notes": "string"
+        }
+      }
+    },
+
+    "rent_invoice": {
+      "label": "Rent Invoice / Receipt",
+      "target_tables": ["general_expenses"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_date": "date"
+        },
+        "landlord_details": {
+          "landlord_name": "string",
+          "landlord_tax_national_id": "string"
+        },
+        "rent_details": {
+          "rent_period_start": "date",
+          "rent_period_end": "date",
+          "rent_amount": "decimal",
+          "withholding_tax_rate": "decimal",
+          "withholding_tax_amount": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal",
+          "rent_type": "enum — workplace / warehouse / open_parking"
+        }
+      }
+    },
+
+    "utility_invoice": {
+      "label": "Electricity / Water / Natural Gas Invoice",
+      "target_tables": ["general_expenses"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_date": "date",
+          "due_date": "date"
+        },
+        "subscriber_details": {
+          "subscriber_no": "string",
+          "meter_no": "string",
+          "subscriber_name": "string",
+          "installation_address": "string"
+        },
+        "consumption_details": {
+          "utility_type": "enum — electricity / water / natural_gas",
+          "period_start": "date",
+          "period_end": "date",
+          "previous_index": "decimal",
+          "current_index": "decimal",
+          "consumption_amount": "decimal",
+          "consumption_unit": "string — kWh / m³",
+          "unit_price": "decimal"
+        },
+        "amount_details": {
+          "consumption_cost": "decimal",
+          "distribution_cost": "decimal",
+          "taxes_and_funds": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal"
+        }
+      }
+    },
+
+    "payroll_slip": {
+      "label": "Payroll Slip",
+      "target_tables": ["payroll_records", "employees"],
+      "fields": {
+        "period_details": {
+          "period_month": "int",
+          "period_year": "int"
+        },
+        "employee_details": {
+          "full_name": "string",
+          "national_id": "string",
+          "position": "string",
+          "hire_date": "date",
+          "social_security_no": "string"
+        },
+        "earning_details": {
+          "gross_salary": "decimal",
+          "overtime_hours": "decimal",
+          "overtime_amount": "decimal",
+          "bonus_commission": "decimal",
+          "bonus": "decimal",
+          "meal_allowance": "decimal",
+          "transport_allowance": "decimal",
+          "minimum_living_allowance": "decimal",
+          "total_earnings": "decimal"
+        },
+        "deduction_details": {
+          "employee_social_security_share": "decimal — %14",
+          "employee_unemployment_insurance_share": "decimal — %1",
+          "income_tax": "decimal",
+          "stamp_tax": "decimal",
+          "union_dues": "decimal",
+          "garnishment_deduction": "decimal",
+          "private_health_insurance": "decimal",
+          "private_pension_plan": "decimal",
+          "other_deductions": "decimal",
+          "total_deductions": "decimal"
+        },
+        "employer_cost": {
+          "employer_social_security_share": "decimal — %20.5",
+          "employer_unemployment_insurance_share": "decimal — %2",
+          "total_employer_cost": "decimal"
+        },
+        "net_details": {
+          "net_salary": "decimal",
+          "payment_date": "date"
+        }
+      }
+    },
+
+    "bank_receipt": {
+      "label": "Bank Receipt / Account Statement",
+      "target_tables": ["bank_transactions", "bank_accounts"],
+      "fields": {
+        "account_details": {
+          "bank_name": "string",
+          "branch_name": "string",
+          "account_no": "string",
+          "iban": "string",
+          "currency": "string"
+        },
+        "transaction_details": {
+          "receipt_no": "string",
+          "transaction_date": "date",
+          "value_date": "date",
+          "transaction_type": "enum — money_transfer / eft / pos / interest / commission / loan_payment / tax_payment",
+          "transaction_direction": "enum — income / expense",
+          "amount": "decimal",
+          "balance_after": "decimal"
+        },
+        "counterparty_details": {
+          "counterparty_name": "string",
+          "counterparty_iban": "string",
+          "description": "string",
+          "reference_no": "string"
+        }
+      }
+    },
+
+    "advertising_invoice": {
+      "label": "Advertising / Listing Invoice",
+      "target_tables": ["general_expenses"],
+      "fields": {
+        "invoice_details": {
+          "invoice_no": "string",
+          "invoice_date": "date"
+        },
+        "platform_details": {
+          "platform_name": "string — sahibinden.com / arabam.com / instagram / facebook / google_ads / billboard / other",
+          "company_name": "string",
+          "tax_id": "string"
+        },
+        "service_details": {
+          "service_name": "string — showcase / premium listing / boost / banner etc.",
+          "period_start": "date",
+          "period_end": "date",
+          "listing_count": "int",
+          "unit_price": "decimal"
+        },
+        "amount_details": {
+          "subtotal": "decimal",
+          "vat_rate": "decimal",
+          "vat_amount": "decimal",
+          "total_amount": "decimal"
+        }
+      }
+    },
+
+    "notary_contract": {
+      "label": "Notary Sales Contract",
+      "target_tables": ["vehicle_purchases", "vehicle_sales", "vehicles"],
+      "fields": {
+        "notary_details": {
+          "notary_name": "string",
+          "journal_no": "string",
+          "transaction_date": "date"
+        },
+        "seller_details": {
+          "seller_name": "string",
+          "seller_national_id": "string"
+        },
+        "buyer_details": {
+          "buyer_name": "string",
+          "buyer_national_id": "string"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "vin": "string",
+          "engine_no": "string",
+          "make": "string",
+          "model": "string",
+          "model_year": "int",
+          "color": "string",
+          "registration_no": "string"
+        },
+        "amount_details": {
+          "sales_price": "decimal",
+          "notary_fee": "decimal",
+          "total_expense": "decimal"
+        }
+      }
+    },
+
+    "insurance_policy": {
+      "label": "Car Insurance / Traffic Insurance Policy",
+      "target_tables": ["vehicle_expenses", "vehicles"],
+      "fields": {
+        "policy_details": {
+          "policy_no": "string",
+          "insurance_company": "string",
+          "agency_name": "string",
+          "start_date": "date",
+          "end_date": "date",
+          "insurance_type": "enum — comprehensive / traffic / discretionary_liability"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "vin": "string",
+          "make_model": "string",
+          "model_year": "int"
+        },
+        "amount_details": {
+          "premium_amount": "decimal",
+          "tax_amount": "decimal",
+          "total_amount": "decimal"
+        }
+      }
+    },
+
+    "inspection_document": {
+      "label": "Vehicle Inspection Certificate",
+      "target_tables": ["vehicles", "vehicle_expenses"],
+      "fields": {
+        "inspection_details": {
+          "inspection_station": "string",
+          "inspection_date": "date",
+          "next_inspection_date": "date",
+          "result": "enum — passed / failed / conditionally_passed"
+        },
+        "vehicle_details": {
+          "plate": "string",
+          "vin": "string",
+          "make_model": "string",
+          "model_year": "int",
+          "mileage": "int"
+        },
+        "amount_details": {
+          "inspection_fee": "decimal"
+        },
+        "control_results": {
+          "brake_test": "enum — passed / failed",
+          "headlight_adjustment": "enum — passed / failed",
+          "emission": "enum — passed / failed",
+          "noise_level": "enum — passed / failed",
+          "visual_inspection": "enum — passed / failed",
+          "defect_list": "string"
+        }
+      }
+    },
+
+    "tax_declaration": {
+      "label": "Tax Declaration / Accrual",
+      "target_tables": ["tax_records"],
+      "fields": {
+        "declaration_details": {
+          "declaration_type": "enum — vat / withholding / provisional_tax / corporate / income_tax",
+          "period_month": "int",
+          "period_year": "int",
+          "declaration_date": "date"
+        },
+        "taxpayer_details": {
+          "taxpayer_name": "string",
+          "tax_id": "string",
+          "tax_office": "string"
+        },
+        "amount_details": {
+          "tax_base": "decimal",
+          "calculated_tax": "decimal",
+          "deductions": "decimal",
+          "tax_payable": "decimal",
+          "due_date": "date"
+        }
+      }
+    }
+  }
+}
